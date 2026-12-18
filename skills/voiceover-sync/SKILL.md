@@ -40,7 +40,7 @@ export VT_SCRIPT=$LESSON/script.py
    ```
    For a paid provider it prints the character count and stops. Look up the provider's current price, put it in
    `price_per_million_chars`, run again to get the money estimate, and show it to the user. Run with `--approve`
-   only after they say yes. Clips already made are reused, so a rerun after a script change pays only for changed beats.
+   only after they say yes. Clips already made are reused, so a rerun after a script change pays only for changed beats. `--scenes id1,id2` redoes only those scenes and keeps the other timings.
 3. Text to speech makes one clip per beat, so timing is exact and no speech to text is needed.
 
 ## Both paths: render and mux

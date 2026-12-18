@@ -1,13 +1,12 @@
 {
   "provider": "piper",
-  "voice": "voices/en_US-lessac-medium.onnx",
-  "speed": 1.0,
+  "voice": "/full/path/to/en_US-lessac-medium.onnx",
   "price_per_million_chars": null,
   "currency": "USD",
   "_notes": [
     "provider: piper, kokoro, espeak or rhvoice (free, local) or openai, elevenlabs, google, azure (paid, your own key).",
-    "voice: for piper, the path to the downloaded .onnx voice (its .json file sits next to it). For the others, the provider's voice name or id.",
-    "Optional: model (openai, elevenlabs), language (google, azure, for example en-IN), lang (kokoro), pad (seconds after each beat, default 0.35).",
+    "voice: for piper, the path to the downloaded .onnx voice (its .json file sits next to it; give the full path, a relative one is read from where you run the command). For the others, the provider's voice name or id.",
+    "Optional: model (openai, elevenlabs), language (google, azure, for example en-IN), lang (kokoro), pad (seconds after each beat, default 0.35), speed (espeak only: words per minute, default 160).",
     "For a paid provider, look up today's price per million characters and put it in price_per_million_chars.",
     "voiceover.py tts prints the character count and the estimate, and only calls a paid provider when you add --approve.",
     "API keys never go in this file. Put them in .env (see env.example)."

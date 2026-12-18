@@ -50,7 +50,7 @@ Vary the kinds: two scenes in a row with the same kind and the same look is a si
 
 ## Limits (the validator enforces them)
 
-At most 9 beats on one screen, 6 cards of at most 5 lines, 5 chapter items, 6 final recap items, 10 quick recap items, 4 quiz options, and the item
+At most 9 beats on one screen, 6 cards of at most 5 lines, 5 chapter items, 6 final recap items, 10 quick recap items, exactly 4 quiz options (and 2 beats per quiz), a `row` beat in every `compare`, and the item
 limits of each template (timeline 7, cycle 6, flow 6, layers 6, tree 5, labelled 6). Over a limit: split the scene
 at the point the validator suggests, and give the second half its own title.
 

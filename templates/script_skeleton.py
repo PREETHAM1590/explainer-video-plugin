@@ -4,8 +4,8 @@ Length:  VT_SCRIPT=script.py python3 $VT/lesson/lesson.py total
 Full schema: $VT/docs/SCRIPT_SCHEMA.md. Working example: $VT/examples/web-page-demo/script.py"""
 
 def B(say, **ev):
-    """One beat: `say` is what changes on screen. Optional: nar (spoken text if different), note (KEY POINTS line),
-    show (index of the card or item to reveal)."""
+    """One beat: `say` is what changes on screen. Optional: nar (spoken text if different), note (a short revision
+    point; not drawn, use it to write the part's quick recap), show (index of the card or item to reveal)."""
     d = dict(say=say); d.update(ev); return d
 
 TOPIC = dict(logo='TOPIC', subtitle='Full title of the video', tagline='One short line under the title',
@@ -37,9 +37,20 @@ dict(id='steps', kind='diagram', draw='flow', ch='part1', bg='#EAF6FF', title='S
   B("One or two spoken sentences about step two.", note='Step two: a few words'),
   B("One or two spoken sentences about step three.", note='Step three: a few words')]),
 
+# Every part ends with a quick recap: beat 0 is the intro, then one beat per item with show=<item number>.
+dict(id='rc1', kind='partrecap', ch='part1', bg='#EAF6FF', sub='Part 1: First part', title='Quick recap: First part',
+     items=['Step one: the key point in a short line', 'Step two: the key point in a short line',
+            'Step three: the key point in a short line'],
+     beats=[B("Quick recap of part one."),
+            B("Step one, in one spoken sentence.", show=0),
+            B("Step two, in one spoken sentence.", show=1),
+            B("Step three, in one spoken sentence.", show=2)]),
+
 dict(id='ch2', kind='chapter', ch='part2', bg='#FFE6BD', num='Part 2', title='Second part', accent='#FF8A3D',
      items=['Idea four', 'Idea five'],
      beats=[B("Part two: what it is about.")]),
+
+# ... the scenes of part two, then its own quick recap (kind='partrecap'), like rc1 above.
 
 dict(id='q1', kind='quiz', ch='quiz', bg='#F1E8FF', n=1, q='A question about the video?',
      opts=['Wrong answer', 'Right answer', 'Wrong answer', 'Wrong answer'], ans=1,

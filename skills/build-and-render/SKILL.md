@@ -30,10 +30,12 @@ export VT_SCRIPT=$LESSON/script.py
    Open the PNG files (in your temp folder under `ls/`) and check each one against this list:
    - one idea per screen; nothing competes with the newest change;
    - no label touches or covers another label, an arrow or a card edge;
-   - every label is readable: dark ink on a light fill, nothing smaller than the notes panel text;
+   - every label is readable: dark ink on a light fill, nothing smaller than about 22 px;
    - diagrams read left to right or top to bottom, and arrows point the right way;
    - the character never covers content;
-   - the KEY POINTS panel is not packed to the bottom edge.
+   - maps and diagrams fill the full width, with no progress bar, part tabs or side panel;
+   - map regions are real outlines, each in its own colour, with relief marks for hills; never an oval or a blob;
+   - each part ends with its quick recap, and every recap line fits on two lines.
    Write down each fault with the scene id and beat, fix it in the script (shorter text, fewer items, split the
    scene, or a nudge), and check again.
    **If you cannot read images**, say so to the user, rely on the code checks in step 1 and `validate_script.py`,
@@ -43,7 +45,7 @@ export VT_SCRIPT=$LESSON/script.py
    python3 $VT/tools/contact_sheet.py $LESSON/review
    ```
    One PNG per part with the last frame of each scene. Add `--beats` for one tile per beat.
-4. **Approval gate (mandatory).** Show the user the contact sheets, the scene list (id, title, kind, notes), the
+4. **Approval gate (mandatory).** Show the user the contact sheets, the scene list (id, title, kind), the
    running time from `lesson.py total`, and anything a check could not clear. Ask "Should I render the full video
    as shown?" Render only after a yes. If they ask for changes, make them, rerun steps 1 to 3 and show the sheets again.
 

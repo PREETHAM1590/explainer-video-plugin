@@ -54,12 +54,12 @@ No greetings, channel intro or agenda before this. The title card and agenda com
 - Split the lesson into parts of 6 to 10 minutes; each part starts with a `chapter` scene and can stand alone.
 - Inside a part, change the scene kind (map, diagram, cards, compare) at least every 60 to 90 s.
 - Every part has at least one **pause-and-think** beat: ask a question on screen, hold 4 to 5 s, then answer. The final quiz is extra, not a replacement.
-- End each part with a one-screen recap of its KEY POINTS.
+- End each part with a quick recap scene (`partrecap`) that reveals its key points one line at a time.
 - The last 20 s are a recap or "next video" screen with no new content, so end screens can cover it.
 
 ## Step 6. Each scene and beat
 
-- One idea per screen. KEY POINTS panel: short labels, the key word in the accent colour (signalling).
+- One idea per screen, using the full width. Short labels, the key word in the accent colour (signalling). No progress bar, part tabs or side panel.
 - Remove decoration that does not explain anything: extra icons, busy backgrounds, music under speech.
 - Narration in a "you and I" voice: "Look at the map. See how the rivers..."; short sentences; 130 to 160 spoken words per minute; no beat over 45 words.
 - Words and visuals together: when the narration names a place or part, that place or part is highlighted at that moment.

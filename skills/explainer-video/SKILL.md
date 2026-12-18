@@ -60,7 +60,7 @@ Read each skill's SKILL.md when you reach its step and follow its numbered steps
 Never start the full render until the user approves. Show them:
 
 1. The contact sheets from `python3 $VT/tools/contact_sheet.py <dir>` (one image per part, the last frame of every scene).
-2. The scene list: for each scene its id, title, kind and the notes it adds.
+2. The scene list: for each scene its id, title and kind, with the quick recap lines that close each part.
 3. The running time from `python3 $VT/lesson/lesson.py total`, and for YouTube the summary of `youtube_meta.py`'s engagement_check.md.
 4. Anything a check could not clear (for example a crowded map you chose not to split).
 

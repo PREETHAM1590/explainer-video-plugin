@@ -24,6 +24,9 @@ you is the research, the script and following the checks. Follow these rules exa
    character (`preetham`) or none.
 7. **Keep the user's wording limits** (for example no class or exam names) in a banned words file and check it with code.
 8. **Length follows the content.** Do not drop subtopics to make the video shorter.
+9. **Keep the approved look.** Full-width screens with only the logo and topic in the top bar: no progress bar,
+   no part tabs, no key points panel. A quick recap scene closes every part. Map regions are real outlines in
+   distinct colours, never ovals.
 
 ## Setup
 
@@ -63,10 +66,12 @@ python3 $VT/tools/contact_sheet.py $LESSON/review        # one sheet per part
 ```
 
 If you can read images, open the stills and check: one idea per screen, no label touching another label or an arrow,
-every label readable, arrows the right way, the character not covering content, the notes panel not packed.
+every label readable, arrows the right way, the character not covering content, full-width screens with no
+progress bar, tabs or side panel, map regions drawn as real outlines in distinct colours (never ovals), and a quick
+recap closing each part.
 If you cannot read images, say so and rely on the code checks; the user's approval below is then the visual check.
 
-**5. Approval gate.** Show contact sheets, the scene list (id, title, kind, notes), the running time
+**5. Approval gate.** Show contact sheets, the scene list (id, title, kind), the running time
 (`lesson.py total`), and anything unresolved. Ask "Should I render the full video as shown?" Wait for a yes.
 
 **6. Voiceover, if wanted** (`skills/voiceover-sync/SKILL.md`).

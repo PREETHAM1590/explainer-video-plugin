@@ -33,7 +33,8 @@ you is the research, the script and following the checks. Follow these rules exa
 ```bash
 git clone https://github.com/PREETHAM1590/video-toolkit.git
 cd video-toolkit && pip install -r requirements.txt     # also needs ffmpeg; on Linux also libegl1
-python3 lesson/lesson.py total                          # prints about 2286.2 56 for the India example
+python3 lesson/lesson.py total                          # prints about 2615.4 62 for the India example
+python3 -m pytest tests                                 # optional toolkit self-test: pip install pytest; needs espeak-ng
 export VT=$PWD
 ```
 

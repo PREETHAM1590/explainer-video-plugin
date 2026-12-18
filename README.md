@@ -18,7 +18,7 @@ layout checks with an approval step before rendering, voiceover sync, and final 
 
 ## Install in Claude Code
 
-Both repositories are private, so your GitHub account needs access to them.
+The toolkit repository is private, so your GitHub account needs access to it.
 
 ```bash
 claude plugin marketplace add PREETHAM1590/explainer-video-plugin

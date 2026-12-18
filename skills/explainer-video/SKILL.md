@@ -12,7 +12,7 @@ Quality depends on following these steps and passing every check. Do not skip a 
 ## 0. Get the toolkit
 
 ```bash
-git clone https://github.com/PREETHAM1590/video-toolkit.git   # private: the user must give you access
+git clone https://github.com/PREETHAM1590/video-toolkit.git   # private repo: the GitHub account needs access
 cd video-toolkit && pip install -r requirements.txt            # plus ffmpeg, and libegl1 on Linux
 python3 lesson/lesson.py total                                 # must print about 2286.2 56 (the India example)
 ```

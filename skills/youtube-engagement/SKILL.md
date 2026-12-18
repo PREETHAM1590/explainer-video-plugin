@@ -33,7 +33,7 @@ Keep the other two for YouTube's "Test & compare" (it picks the winner by watch 
 
 ## Step 3. Thumbnail brief
 
-Fill in this brief and render it from code (see step 9):
+Fill in this brief (the toolkit has no thumbnail tool; `python3 $VT/lesson/lesson.py at <seconds> thumb.png` saves any frame as a start):
 - **Frame:** 1920 x 1080 minimum, 3840 x 2160 preferred, 16:9.
 - **Words:** 2 to 4 big words that add to the title, not repeat it.
 - **Focus:** one picture: the map or diagram that answers the question, plus the presenter character with a clear expression.
@@ -61,7 +61,7 @@ No greetings, channel intro or agenda before this. The title card and agenda com
 
 - One idea per screen, using the full width. Short labels, the key word in the accent colour (signalling). No progress bar, part tabs or side panel.
 - Remove decoration that does not explain anything: extra icons, busy backgrounds, music under speech.
-- Narration in a "you and I" voice: "Look at the map. See how the rivers..."; short sentences; 130 to 160 spoken words per minute; no beat over 45 words.
+- Narration in a "you and I" voice: "Look at the map. See how the rivers..."; short sentences; 130 to 160 spoken words per minute; no beat over 32 words (the validator's limit).
 - Words and visuals together: when the narration names a place or part, that place or part is highlighted at that moment.
 - Bring in the presenter character only at key moments (hook, part starts, questions), not on every screen.
 - Before explaining a process, show the whole picture once, then zoom into steps.

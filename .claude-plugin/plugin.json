@@ -1,0 +1,9 @@
+{
+  "name": "explainer-video-plugin",
+  "displayName": "Explainer Video",
+  "version": "1.0.0",
+  "description": "Make long, code-drawn explainer videos on any topic: research with fact checks, scene planning and script, building and rendering with video-toolkit, voiceover sync, and quality checks with transcript and subtitles.",
+  "author": { "name": "Preetham" },
+  "repository": "https://github.com/PREETHAM1590/explainer-video-plugin",
+  "keywords": ["video", "explainer", "education", "animation", "voiceover", "subtitles"]
+}

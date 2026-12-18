@@ -1,0 +1,5 @@
+# Subtopics the video must cover, one per line.
+# Format:  Subtopic name: keyword, keyword, keyword
+# check_coverage.py passes a subtopic only when its keywords appear in the script.
+Example subtopic one: keyword one, keyword two
+Example subtopic two: keyword three, keyword four

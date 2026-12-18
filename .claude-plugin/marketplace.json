@@ -1,0 +1,12 @@
+{
+  "name": "preetham-video-tools",
+  "description": "Preetham's video making plugins",
+  "owner": { "name": "Preetham" },
+  "plugins": [
+    {
+      "name": "explainer-video-plugin",
+      "source": "./",
+      "description": "Research, script, build, voice and check a code-drawn explainer video on any topic"
+    }
+  ]
+}

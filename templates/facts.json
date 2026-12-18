@@ -1,0 +1,13 @@
+[
+ {"claim": "What the fact says, in a few words",
+  "value": "The value exactly as the script writes it",
+  "numbers": ["1969"],
+  "sources": [{"title": "First source title", "url": "https://first-source.example/page"},
+              {"title": "Second, independent source", "url": "https://second-source.example/page"}]},
+ {"claim": "A fact where sources disagree",
+  "value": "The value used in the video",
+  "numbers": ["8,598"],
+  "disputed": true,
+  "note": "Source A gives X, source B gives Y. The video uses X because it is the user's source.",
+  "sources": [{"title": "Source A"}, {"title": "Source B"}]}
+]

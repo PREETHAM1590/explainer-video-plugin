@@ -24,8 +24,8 @@ python3 $VT/tools/export_text.py     $LESSON/<name>-narration-transcript.md $LES
    ```bash
    grep -i -w -f $LESSON/banned-words.txt $LESSON/<name>-narration-transcript.md $LESSON/<name>.srt
    ```
-   It must print nothing. `validate_script.py --banned` reads only each beat's `say`, `nar` and `note`, so also run
-   the same `grep` on `$LESSON/script.py` to catch banned words in titles, chips, card and recap text.
+   It must print nothing. `validate_script.py --banned` already checks the script itself, narration and on-screen
+   text (titles, chips, cards, quiz and recap), so this grep is the last check on what was actually exported.
 2. The transcript's total running time must match `check_video.py`'s duration.
 3. Read the first and last 20 cues of the .srt: no cue over two lines, no cue shorter than half a second.
 

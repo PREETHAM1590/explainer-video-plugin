@@ -27,7 +27,7 @@ export VT_SCRIPT=$LESSON/script.py
    ```bash
    python3 $VT/lesson/lesson.py stills <scene id> [<scene id> ...]
    ```
-   Open the PNG files (in your temp folder under `ls/`) and check each one against this list:
+   Open the PNG files (the command prints the folder: `ls_<name of $LESSON's folder>` in your temp folder) and check each one against this list:
    - one idea per screen; nothing competes with the newest change;
    - no label touches or covers another label, an arrow or a card edge;
    - every label is readable: dark ink on a light fill, nothing smaller than about 22 px;
@@ -54,8 +54,10 @@ export VT_SCRIPT=$LESSON/script.py
 1. If there will be a voice, run the voiceover-sync skill first, because it changes the timing.
 2. Render:
    ```bash
-   python3 $VT/tools/render_all.py $LESSON/<name>.mp4          # all CPU cores, any OS
+   python3 $VT/tools/render_all.py $LESSON/<name>.mp4          # up to 8 CPU cores, any OS
    ```
+   The video encoder is picked automatically (a hardware one if the machine has it, else libx264). To force software
+   encoding set `VT_ENCODER=libx264`; `VT_X264_PRESET` and `VT_X264_CRF` tune it.
    On a 4 core machine expect roughly one minute of render time for each three minutes of video.
    For a quick test of one stretch: `python3 $VT/lesson/lesson.py render 30 60 test.mp4`.
 3. Run `python3 $VT/tools/check_video.py $LESSON/<name>.mp4 --grid $LESSON/review/grid.png` and look at the grid

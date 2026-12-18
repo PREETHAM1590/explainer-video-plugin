@@ -44,6 +44,6 @@ Write files, not just notes in chat, because the later steps check them with cod
 ## Rules
 
 - Never invent a source, a URL or a quote. If you are not sure a page says something, open it again.
-- Two sources means two independent places, not two copies of the same text.
+- Two sources means two independent places, not two copies of the same text. `check_facts.py` fails a fact whose sources are the same URL, or that has fewer than two.
 - Keep wording limits from the user (for example no class or exam names) out of the outline and facts too.
 - If you cannot browse the web, tell the user and ask for their sources instead of filling gaps from memory.

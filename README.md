@@ -43,7 +43,11 @@ python3 install.py --cline      # Cline only: also copies them to ~/.cline/skill
 
 Restart the tool, then ask: "Make an explainer video on <topic>", and point it at the video-toolkit folder.
 After a `git pull` here, `python3 install.py --check` says whether the copies are out of date; run `install.py`
-again to update them. To install for one project only, add `--project <folder>`.
+again to update them. Both cover the Cline copy too once it has been installed. To install for one project only,
+add `--project <folder>` (and use it again for `--check` and updates).
+
+The script only replaces skill folders it installed itself. If a folder with one of these skill names is already
+there, it stops and changes nothing; move that folder away, or add `--force` to replace it.
 
 | Tool | How it gets the skills | Extra step |
 | --- | --- | --- |

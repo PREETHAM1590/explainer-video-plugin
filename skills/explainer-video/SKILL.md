@@ -19,6 +19,7 @@ python3 lesson/lesson.py total                                 # must print abou
 
 In these skills `$VT` means the path to that folder and `$LESSON` means the folder for the new video's files
 (script.py, outline.txt, facts.json and the rest). Put `$LESSON` outside `$VT` or under `$VT/examples/`.
+The starting files are in this plugin's `templates/` folder (after `install.py`, in `templates/` next to this file).
 
 ## 1. Settle these with the user before any work
 

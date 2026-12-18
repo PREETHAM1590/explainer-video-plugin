@@ -1,0 +1,2 @@
+# Aider does not read AGENTS.md on its own; this loads it when aider is started in this folder.
+read: AGENTS.md

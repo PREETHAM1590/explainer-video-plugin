@@ -62,5 +62,11 @@ python3 $VT/tools/check_coverage.py $LESSON/outline.txt $LESSON/script.py
 VT_SCRIPT=$LESSON/script.py python3 $VT/lesson/lesson.py total
 ```
 
+**Windows:** write `python` (or `py`) where a command says `python3`. Tools that run commands in Git Bash
+(Claude Code normally does on Windows) can use the blocks as written apart from that. In PowerShell, `$VT` and `$LESSON`
+work as ordinary variables (`$VT = "C:\path\to\video-toolkit"`), `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and a prefix like `VT_SCRIPT=... python3 ...` becomes
+`$env:VT_SCRIPT = "..."; python ...`.
+
 `validate_script.py` must print `SCRIPT PASS` (fix WARN lines too unless there is a reason), `check_coverage.py`
 must print `COVERAGE PASS`. Then run `check_facts.py` from the research skill again.

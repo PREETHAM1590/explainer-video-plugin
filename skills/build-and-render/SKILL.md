@@ -12,6 +12,12 @@ Set the script once for every command:
 export VT_SCRIPT=$LESSON/script.py
 ```
 
+**Windows:** write `python` (or `py`) where a command says `python3`. Tools that run commands in Git Bash
+(Claude Code normally does on Windows) can use the blocks as written apart from that. In PowerShell, `$VT` and `$LESSON`
+work as ordinary variables (`$VT = "C:\path\to\video-toolkit"`), `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and a prefix like `VT_SCRIPT=... python3 ...` becomes
+`$env:VT_SCRIPT = "..."; python ...`.
+
 ## Part A: check every screen
 
 1. **Code layout check (every model does this).**

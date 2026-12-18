@@ -13,13 +13,20 @@ Quality depends on following these steps and passing every check. Do not skip a 
 
 ```bash
 git clone https://github.com/PREETHAM1590/video-toolkit.git   # private repo: the GitHub account needs access
-cd video-toolkit && pip install -r requirements.txt            # plus ffmpeg, and libegl1 on Linux
-python3 lesson/lesson.py total                                 # must print about 2615.4 62 (the India example)
+cd video-toolkit
+pip install -r requirements.txt     # plus ffmpeg: apt install ffmpeg libegl1 / brew install ffmpeg / winget install Gyan.FFmpeg
+python3 lesson/lesson.py total      # must print about 2615.4 62 (the India example)
 ```
 
 In these skills `$VT` means the path to that folder and `$LESSON` means the folder for the new video's files
 (script.py, outline.txt, facts.json and the rest). Put `$LESSON` outside `$VT` or under `$VT/examples/`.
 The starting files are in this plugin's `templates/` folder (after `install.py`, in `templates/` next to each SKILL.md that mentions them).
+
+**Windows:** write `python` (or `py`) where a command says `python3`. Tools that run commands in Git Bash
+(Claude Code normally does on Windows) can use the blocks as written apart from that. In PowerShell, `$VT` and `$LESSON`
+work as ordinary variables (`$VT = "C:\path\to\video-toolkit"`), `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and a prefix like `VT_SCRIPT=... python3 ...` becomes
+`$env:VT_SCRIPT = "..."; python ...`.
 
 ## 1. Settle these with the user before any work
 

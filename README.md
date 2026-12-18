@@ -28,6 +28,23 @@ git clone https://github.com/PREETHAM1590/video-toolkit.git
 
 Then ask: "Make an explainer video on <topic>", and point Claude at the video-toolkit folder.
 
+## Windows
+
+Everything works on Windows 10 and 11 as well as Linux and macOS. Set up the toolkit once in PowerShell (details in
+the toolkit's README):
+
+```powershell
+winget install Python.Python.3.12       # or python.org; tick "Add python.exe to PATH"
+winget install Gyan.FFmpeg              # ffmpeg and ffprobe; open a new terminal afterwards
+git clone https://github.com/PREETHAM1590/video-toolkit.git
+cd video-toolkit
+python -m pip install -r requirements.txt
+python lesson\lesson.py total           # prints about 2615.4 62
+```
+
+Claude Code on Windows normally runs the skills' commands in Git Bash, so they work as written, except that Python is
+`python` there, not `python3`. Each skill says so, and shows the PowerShell form of the few lines that differ.
+
 ## Install in other tools
 
 The same `skills/` folders work in other tools that read the open agent skills format. `install.py` copies them
@@ -42,6 +59,7 @@ python3 install.py --cline      # Cline only: also copies them to ~/.cline/skill
 ```
 
 Restart the tool, then ask: "Make an explainer video on <topic>", and point it at the video-toolkit folder.
+On Windows run `python install.py` (or `py install.py`) instead: the skills go to `C:\Users\<you>\.agents\skills`.
 After a `git pull` here, `python3 install.py --check` says whether the copies are out of date; run `install.py`
 again to update them. Both cover the Cline copy too once it has been installed. To install for one project only,
 add `--project <folder>` (and use it again for `--check` and updates).

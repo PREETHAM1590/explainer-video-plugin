@@ -38,6 +38,21 @@ python3 -m pytest tests                                 # optional toolkit self-
 export VT=$PWD
 ```
 
+Windows (PowerShell): install Python and ffmpeg first (`winget install Python.Python.3.12` and
+`winget install Gyan.FFmpeg`, then open a new terminal), and write `python` wherever these steps say `python3`:
+
+```powershell
+git clone https://github.com/PREETHAM1590/video-toolkit.git
+cd video-toolkit
+python -m pip install -r requirements.txt
+python lesson\lesson.py total
+$VT = $PWD.Path
+```
+
+In PowerShell, `$VT` and `$LESSON` are ordinary variables, `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and `VT_SCRIPT=... python3 ...` becomes `$env:VT_SCRIPT = "..."; python ...`.
+In Git Bash (which Claude Code normally uses on Windows) the commands below work as written, with `python` for `python3`.
+
 Make a folder for the new video, `$LESSON`, and copy this plugin's `templates/` files into it.
 
 ## Stages

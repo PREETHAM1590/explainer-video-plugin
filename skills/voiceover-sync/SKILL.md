@@ -12,6 +12,12 @@ Every beat is retimed so its visuals start the moment its sentence is spoken. Al
 export VT_SCRIPT=$LESSON/script.py
 ```
 
+**Windows:** write `python` (or `py`) where a command says `python3`. Tools that run commands in Git Bash
+(Claude Code normally does on Windows) can use the blocks as written apart from that. In PowerShell, `$VT` and `$LESSON`
+work as ordinary variables (`$VT = "C:\path\to\video-toolkit"`), `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and a prefix like `VT_SCRIPT=... python3 ...` becomes
+`$env:VT_SCRIPT = "..."; python ...`.
+
 ## Path A: the user's own recording
 
 1. Ask them to read the transcript (`export_text.py` output) in order. Pauses, small ad-libs and a skipped line are fine.

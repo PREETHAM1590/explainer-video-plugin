@@ -71,6 +71,9 @@ No greetings, channel intro or agenda before this. The title card and agenda com
 ```
 VT_SCRIPT=$LESSON/script.py python3 $VT/tools/youtube_meta.py --out $LESSON/youtube
 ```
+On Windows write `python` for `python3`; in PowerShell this line is
+`$env:VT_SCRIPT = "$LESSON/script.py"; python $VT/tools/youtube_meta.py --out $LESSON/youtube`.
+
 Read `engagement_check.md`. Fix every WARN in the script, or write one line in the plan saying why it stays. The checks are:
 - video opens on a hook of 30 s or less;
 - no stretch longer than 6 minutes without a question for the viewer;

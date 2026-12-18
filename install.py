@@ -8,6 +8,8 @@ folder a tool reads skills from, and --check tells you when those copies are out
   python3 install.py --cline         # also ~/.cline/skills  (Cline); later runs remember this
   python3 install.py --project DIR   # DIR/.agents/skills instead of your home folder (one project only)
   python3 install.py --check         # exit 1 if an installed copy is missing or differs from this repo
+
+On Windows type python (or py) instead of python3; the home folder is C:\\Users\\<you>.
 """
 import argparse
 import json
@@ -15,6 +17,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -25,8 +28,33 @@ SKIP = {"__pycache__", ".DS_Store"}
 MANIFEST = ".explainer-video-plugin.json"
 
 
+def is_link(p):
+    """A symlink, or on Windows a directory junction (which is_symlink() does not report)."""
+    return p.is_symlink() or (hasattr(p, "is_junction") and p.is_junction())
+
+
+def remove_link(p):
+    """Remove the link itself, never what it points to (a junction is removed with rmdir)."""
+    if hasattr(p, "is_junction") and p.is_junction():
+        os.rmdir(p)
+    else:
+        p.unlink()
+
+
+def rename(src, dst):
+    """Path.rename with a few retries: on Windows a virus scanner or the search indexer can hold a
+    freshly written folder for a moment, and the rename then fails with an access error."""
+    for wait in (0.1, 0.3, 1.0, 2.0, None):
+        try:
+            return src.rename(dst)
+        except PermissionError:
+            if wait is None or os.name != "nt":
+                raise
+            time.sleep(wait)
+
+
 def skill_folders():
-    return sorted(p for p in SKILLS.iterdir() if p.is_dir() and not p.is_symlink())
+    return sorted(p for p in SKILLS.iterdir() if p.is_dir() and not is_link(p))
 
 
 def front_matter(path):
@@ -48,7 +76,7 @@ def validate():
     errors = []
     for folder in skill_folders():
         skill = folder / "SKILL.md"
-        fm = front_matter(skill) if skill.is_file() and not skill.is_symlink() else None
+        fm = front_matter(skill) if skill.is_file() and not is_link(skill) else None
         if fm is None:
             errors.append(f"{folder.name}: SKILL.md is missing or has no front matter")
         elif fm.get("name") != folder.name:
@@ -64,10 +92,10 @@ def files(folder):
     """Regular files under folder. Links are never followed, so a copy cannot pull in a file from elsewhere."""
     out = {}
     for top, dirs, names in os.walk(folder, followlinks=False):
-        dirs[:] = [d for d in dirs if d not in SKIP and not (Path(top) / d).is_symlink()]
+        dirs[:] = [d for d in dirs if d not in SKIP and not is_link(Path(top) / d)]
         for name in names:
             p = Path(top) / name
-            if name not in SKIP and not p.is_symlink() and p.is_file():
+            if name not in SKIP and not is_link(p) and p.is_file():
                 out[p.relative_to(folder)] = p
     return out
 
@@ -97,7 +125,7 @@ def owned(dest):
 def check(dest, want, names):
     have = {}
     for name in sorted(set(names) | set(owned(dest))):
-        if (dest / name).is_dir() and not (dest / name).is_symlink():
+        if (dest / name).is_dir() and not is_link(dest / name):
             have.update({Path(name) / rel: p for rel, p in files(dest / name).items()})
     bad = sorted(str(rel) for rel in set(want) | set(have)
                  if rel not in have or rel not in want or have[rel].read_bytes() != want[rel].read_bytes())
@@ -120,15 +148,15 @@ def install(dest, want, names):
         (stage / MANIFEST).write_text(json.dumps({"skills": names}, indent=2) + "\n", encoding="utf-8")
         for name in names:
             old = dest / name
-            if old.is_symlink():
-                old.unlink()
+            if is_link(old):
+                remove_link(old)
             elif old.exists():
-                old.rename(stage / f".old-{name}")
-            (stage / name).rename(old)
+                rename(old, stage / f".old-{name}")
+            rename(stage / name, old)
         for name in set(before) - set(names):  # skills this repo no longer has
             gone = dest / name
-            if gone.is_symlink():
-                gone.unlink()
+            if is_link(gone):
+                remove_link(gone)
             elif gone.is_dir():
                 shutil.rmtree(gone)
         os.replace(stage / MANIFEST, dest / MANIFEST)
@@ -145,6 +173,8 @@ def main():
     ap.add_argument("--force", action="store_true",
                     help="replace a skill folder with one of our names that this script did not install")
     args = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):  # a folder name the console code page cannot show must not stop the install
+        sys.stdout.reconfigure(errors="replace")
 
     errors = validate()
     if errors:
@@ -176,7 +206,7 @@ def main():
 
     if not args.force:
         blocked = [dest / name for dest in dests for name in names
-                   if name not in owned(dest) and ((dest / name).exists() or (dest / name).is_symlink())]
+                   if name not in owned(dest) and ((dest / name).exists() or is_link(dest / name))]
         if blocked:
             for path in blocked:
                 print(f"EXISTS      {path} was not installed by this script")

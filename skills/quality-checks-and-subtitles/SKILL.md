@@ -18,11 +18,22 @@ python3 $VT/tools/check_video.py     $LESSON/<name>.mp4 --grid $LESSON/review/gr
 python3 $VT/tools/export_text.py     $LESSON/<name>-narration-transcript.md $LESSON/<name>.srt
 ```
 
+**Windows:** write `python` (or `py`) where a command says `python3`. Tools that run commands in Git Bash
+(Claude Code normally does on Windows) can use the blocks as written apart from that. In PowerShell, `$VT` and `$LESSON`
+work as ordinary variables (`$VT = "C:\path\to\video-toolkit"`), `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and a prefix like `VT_SCRIPT=... python3 ...` becomes
+`$env:VT_SCRIPT = "..."; python ...`.
+
 ## Text checks after export
 
 1. Search both exported files for every banned word (case does not matter):
    ```bash
    grep -i -w -f $LESSON/banned-words.txt $LESSON/<name>-narration-transcript.md $LESSON/<name>.srt
+   ```
+   PowerShell has no `grep`; this does the same (case does not matter in `Select-String`):
+   ```powershell
+   $words = Get-Content $LESSON/banned-words.txt | Where-Object { $_.Trim() -and -not $_.StartsWith('#') }
+   Select-String -Path "$LESSON/<name>-narration-transcript.md", "$LESSON/<name>.srt" -Pattern ($words | ForEach-Object { '\b' + [regex]::Escape($_.Trim()) + '\b' })
    ```
    It must print nothing. `validate_script.py --banned` already checks the script itself, narration and on-screen
    text (titles, chips, cards, quiz and recap), so this grep is the last check on what was actually exported.

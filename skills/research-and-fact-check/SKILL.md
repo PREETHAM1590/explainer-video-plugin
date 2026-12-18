@@ -41,6 +41,12 @@ Write files, not just notes in chat, because the later steps check them with cod
    It must print `FACTS PASS`. Every `UNCHECKED number` line is a number in the script with no fact behind it:
    add the fact with its sources, or remove the number from the script.
 
+**Windows:** write `python` (or `py`) where a command says `python3`. Tools that run commands in Git Bash
+(Claude Code normally does on Windows) can use the blocks as written apart from that. In PowerShell, `$VT` and `$LESSON`
+work as ordinary variables (`$VT = "C:\path\to\video-toolkit"`), `export VT_SCRIPT=$LESSON/script.py` becomes
+`$env:VT_SCRIPT = "$LESSON/script.py"`, and a prefix like `VT_SCRIPT=... python3 ...` becomes
+`$env:VT_SCRIPT = "..."; python ...`.
+
 ## Rules
 
 - Never invent a source, a URL or a quote. If you are not sure a page says something, open it again.

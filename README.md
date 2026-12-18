@@ -14,6 +14,7 @@ layout checks with an approval step before rendering, voiceover sync, and final 
 | `build-and-render` | Layout check, still review, contact sheets, **your approval**, then the full render. |
 | `voiceover-sync` | Your own recording (free local Whisper), a free voice, or a paid voice with your own key, synced beat by beat. |
 | `quality-checks-and-subtitles` | Final checks on the video, transcript and .srt export. |
+| `youtube-engagement` | Hook, pacing and retention check, titles, thumbnail brief, chapters and description for YouTube. |
 
 ## Install in Claude Code
 

@@ -44,13 +44,14 @@ cost shown first and the user's yes.
 
 | Step | Skill | Ends when |
 | --- | --- | --- |
-| 1 | research-and-fact-check | outline.txt and facts.json exist, `check_facts.py` passes |
+| 1 | research-and-fact-check (and youtube-engagement steps 1 to 3 for YouTube) | outline.txt and facts.json exist, `check_facts.py` passes |
 | 2 | scene-planning-and-script | `validate_script.py` and `check_coverage.py` pass |
 | 3 | build-and-render, part A | `qa_layout.py` passes and stills are reviewed |
 | 4 | **Approval gate** | the user has seen the contact sheets and the scene list and said yes |
 | 5 | voiceover-sync (if they want a voice) | `voiceover.py report` shows every beat with audio |
 | 6 | build-and-render, part B | the full video is rendered |
 | 7 | quality-checks-and-subtitles | `check_video.py` passes, transcript and .srt are exported and clean |
+| 8 | youtube-engagement (for YouTube) | title options, thumbnail brief, chapters and description are ready |
 
 Read each skill's SKILL.md when you reach its step and follow its numbered steps exactly.
 
@@ -60,7 +61,7 @@ Never start the full render until the user approves. Show them:
 
 1. The contact sheets from `python3 $VT/tools/contact_sheet.py <dir>` (one image per part, the last frame of every scene).
 2. The scene list: for each scene its id, title, kind and the notes it adds.
-3. The running time from `python3 $VT/lesson/lesson.py total`.
+3. The running time from `python3 $VT/lesson/lesson.py total`, and for YouTube the summary of `youtube_meta.py`'s engagement_check.md.
 4. Anything a check could not clear (for example a crowded map you chose not to split).
 
 Then ask: "Should I render the full video as shown?" If they ask for changes, make them, run the checks again and

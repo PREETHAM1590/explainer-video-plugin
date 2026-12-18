@@ -92,5 +92,9 @@ python3 $VT/tools/export_text.py  $LESSON/<name>-narration-transcript.md $LESSON
 grep -i -w -f $LESSON/banned-words.txt $LESSON/<name>-narration-transcript.md $LESSON/<name>.srt   # must print nothing
 ```
 
+**9. For YouTube** (`skills/youtube-engagement/SKILL.md`). Run
+`VT_SCRIPT=$LESSON/script.py python3 $VT/tools/youtube_meta.py --out $LESSON/youtube` before the approval gate and fix or
+explain each WARN; it also writes chapters.txt and description.txt. Uploading and publishing are the user's to do.
+
 Deliver: the video, the transcript, the .srt, the sources note, the running time, and any check that did not pass.
 No burned-in captions.
